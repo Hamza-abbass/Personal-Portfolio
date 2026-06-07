@@ -1,0 +1,158 @@
+.section--contact {
+  min-height: 30vh;
+  padding-bottom: 4rem;
+}
+
+.contact__text {
+  font-size: 1.05rem;
+  color: var(--slate);
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.contact__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--navy-light);
+  border: 1px solid var(--navy-lighter);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.35s ease, background 0.35s ease;
+}
+
+.contact__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(100, 255, 218, 0.04) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.contact__card:hover::before {
+  opacity: 1;
+}
+
+.contact__card:hover {
+  border-color: rgba(100, 255, 218, 0.25);
+  background: rgba(17, 34, 64, 0.8);
+}
+
+.contact__card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(100, 255, 218, 0.06);
+  border: 1px solid rgba(100, 255, 218, 0.12);
+  color: var(--green);
+  margin-bottom: 0.25rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.contact__card:hover .contact__card-icon {
+  transform: scale(1.08);
+  background: rgba(100, 255, 218, 0.1);
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.12);
+}
+
+.contact__card--instagram:hover .contact__card-icon {
+  color: #e1306c;
+  background: rgba(225, 48, 108, 0.08);
+  border-color: rgba(225, 48, 108, 0.2);
+  box-shadow: 0 0 20px rgba(225, 48, 108, 0.1);
+}
+
+.contact__card--linkedin:hover .contact__card-icon {
+  color: #0a66c2;
+  background: rgba(10, 102, 194, 0.08);
+  border-color: rgba(10, 102, 194, 0.2);
+}
+
+.contact__card--github:hover .contact__card-icon {
+  color: var(--slate-lightest);
+}
+
+.contact__card-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+.contact__card--instagram .contact__card-label {
+  color: var(--slate);
+}
+
+.contact__card--instagram:hover .contact__card-label {
+  color: #e1306c;
+}
+
+.contact__card-handle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--slate-lightest);
+  word-break: break-all;
+  transition: color 0.3s ease;
+}
+
+.contact__card:hover .contact__card-handle {
+  color: var(--white);
+}
+
+.contact__card-arrow {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--slate);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.contact__card:hover .contact__card-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+  color: var(--green);
+}
+
+.contact__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--slate);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--navy-lighter);
+  border-radius: var(--radius);
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.contact__phone:hover {
+  color: var(--green);
+  border-color: rgba(100, 255, 218, 0.2);
+  background: var(--green-tint);
+}
+
+@media (max-width: 600px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}

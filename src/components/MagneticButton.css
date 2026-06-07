@@ -1,0 +1,10 @@
+.magnetic-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (max-width: 1024px), (hover: none) {
+  .magnetic-btn {
+    transform: none !important;
+  }
+}
